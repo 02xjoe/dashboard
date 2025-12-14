@@ -2,15 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-
-
 import { db } from "../services/firebase.js";
-
-
-
-
-
-
 import {
     collection,
     addDoc,
@@ -35,12 +27,9 @@ import { getAuth } from "firebase/auth";
 /*window.auth = getAuth(); // For debugging if needed */
 
 export default function Dashboard() {
-
-
-
-    const { user } = useAuth(); // Current logged-in user from context
+    const { user } = useAuth(); 
     console.log("Current user ID:", user?.uid)
-    const uid = user?.uid || null; // Convenience uid (null if not logged in)  
+    const uid = user?.uid || null;  
 
     /* -
        PROFILE STATE */
@@ -78,8 +67,6 @@ export default function Dashboard() {
             console.log("No files to upload; returning empty array.");
             return [];
         }
-
-
         const files = Array.from(filesArray);
         console.log("Uploading files:", {
             folder,
@@ -94,7 +81,7 @@ export default function Dashboard() {
 
         const promises = files.map(async (file) => {
             try {
-                // Sanitize filename to avoid special chars/spaces
+                // I sanitize filename to avoid special chars/spaces
                 const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
                 console.log(`Requesting presigned URL for ${file.name} (sanitized: ${sanitizedFileName})`);
                 // Request presigned URL from EC2 backend
